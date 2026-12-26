@@ -33,6 +33,7 @@ jobs:
           EOF
           cat > gradle.properties <<'EOF'
           org.gradle.jvmargs=-Xmx2g
+          android.useAndroidX=true
           EOF
           cat > app/build.gradle <<'EOF'
           plugins {
@@ -80,7 +81,7 @@ jobs:
                   <action android:name="android.intent.action.SEND"/>
                   <category android:name="android.intent.category.DEFAULT"/>
                   <data android:mimeType="text/plain"/>
-                </intent-filter>
+                </intent-filter> 
               </activity>
               <service android:name=".DownloadService" android:exported="false" android:foregroundServiceType="dataSync"/>
             </application>
